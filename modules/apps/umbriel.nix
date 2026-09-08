@@ -49,7 +49,7 @@
               "Mod+T" = "window-toggle-floating";
 
               # Noctalia
-              "Mod+S" = "spawn:noctalia msg panel-toggle settings-toggle";
+              "Mod+S" = "spawn:noctalia msg settings-toggle";
               "Mod+P" = "spawn:noctalia msg screenshot-region";
               "Mod+Shift+P" = "spawn:noctalia msg screenshot-fullscreen";
               "Mod+Escape" = "spawn:noctalia msg panel-toggle session";
