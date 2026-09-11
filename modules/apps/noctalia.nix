@@ -59,7 +59,7 @@
           settings = {
             shell = {
               font_family = fonts.sansSerif.name;
-              lang = "en_GB";
+              lang = "en";
               polkit_agent = true;
               panel = {
                 transparency_mode = "glass";
@@ -127,6 +127,7 @@
                     members = [
                       "wallpaper"
                       "notifications"
+                      "printer"
                       "network"
                       "volume"
                       "keyboard_layout"
@@ -155,6 +156,29 @@
               blurred_desktop = true;
               blur_intensity = 0.20;
             };
+            lockscreen_widgets = {
+              enabled = true;
+              widget = {
+                lockscreen-loginbox = {
+                  box_height = 196.0;
+                  box_width = 810.0;
+                  cx = 960.0;
+                  cy = 898.0;
+                  type = "login_box";
+                  settings = {
+                    show_unlock_hint = false;
+                  };
+                };
+                lockscreen-clock = {
+                  box_height = 81.3203125;
+                  box_width = 269.85546875;
+                  cx = 960.0;
+                  cy = 524.0;
+                  output = "HDMI-A-1";
+                  type = "clock";
+                };
+              };
+            };
             backdrop = {
               enabled = true;
             };
@@ -180,15 +204,25 @@
                 showElapsed = true;
                 hidePrayerName = true;
               };
+              printer = {
+                type = "andrewdems/printers:printer";
+              };
             };
             plugins = {
-              enabled = [ "ycf/mawaqit" ];
+              enabled = [
+                "ycf/mawaqit"
+                "noctalia/wallhaven"
+                "andrewdems/printers"
+              ];
             };
             plugin_settings = {
               "ycf/mawaqit" = {
                 country = country;
                 city = city;
                 method = "4";
+              };
+              "andrewdems/printers" = {
+                show_when_idle = true;
               };
             };
           };
