@@ -54,7 +54,6 @@
             aria2-manager
             github
             firefox
-            niri
             timer
             nerdfont-search
             player-pilot

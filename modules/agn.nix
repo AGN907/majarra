@@ -15,7 +15,6 @@
       <nawa/apps/zen>
       <nawa/apps/wezterm>
       <nawa/apps/cli/full>
-      <nawa/apps/niri>
       <nawa/apps/umbriel>
       <nawa/apps/neovim>
       <nawa/apps/zk>

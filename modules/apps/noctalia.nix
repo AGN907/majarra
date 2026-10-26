@@ -25,7 +25,7 @@
 
       programs.noctalia-greeter = {
         enable = true;
-        greeter-args = "--session niri";
+        greeter-args = "--session umbriel";
         settings = {
           cursor = {
             theme = config.stylix.cursor.name;
