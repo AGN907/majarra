@@ -7,7 +7,7 @@
       programs.umbriel.enable = true;
     };
 
-    homeManager = { config, ... }: {
+    homeManager = { config, lib, ... }: {
       imports = [ inputs.umbriel.homeModules.default ];
       programs.umbriel = {
         enable = true;
@@ -33,7 +33,10 @@
               ];
             };
             input = {
-              keyboard.layout = "us,ara";
+              keyboard = {
+                layout = "us,ara";
+                options = "grp:alt_shift_toggle";
+              };
               cursor.hardware_cursor = false;
             };
             environment = {
@@ -45,7 +48,6 @@
               "Mod+Q" = "window-close";
               "Mod+E" = "session-quit";
               "Mod+O" = "overview-toggle";
-              "Mod+Shift+K" = "keyboard-layout-next";
               "Mod+T" = "window-toggle-floating";
 
               # Noctalia
@@ -99,7 +101,13 @@
               # Brightness
               "XF86MonBrightnessUp" = "spawn:noctalia msg brightness-up";
               "XF86MonBrightnessDown" = "spawn:noctalia msg brightness-down";
-            };
+            }
+            # Numeric Workspace Navigation
+            // builtins.foldl' (acc: elem: acc // elem) { } (
+              map (i: {
+                "Mod+${toString i}" = "workspace-switch:${toString i}";
+              }) (lib.genList (x: x) 10)
+            );
             window_rule = [
               {
                 blur = true;
