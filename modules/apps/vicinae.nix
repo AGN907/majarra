@@ -55,8 +55,6 @@
             github
             firefox
             timer
-            nerdfont-search
-            player-pilot
           ];
         };
       };
