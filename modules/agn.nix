@@ -24,5 +24,12 @@
 
       <nawa/services/syncthing/client>
     ];
+
+    nixos = { config, ... }: {
+      sops.secrets.agn_password.neededForUsers = true;
+      users.users.agn = {
+        hashedPasswordFile = config.sops.secrets.agn_password.path;
+      };
+    };
   };
 }
