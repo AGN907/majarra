@@ -24,7 +24,11 @@ in
 
               modules = [
                 config.flake.modules.nixos.core
-                { networking.hostName = name; }
+                {
+                  home-manager.useGlobalPkgs = true;
+                  home-manager.useUserPackages = true;
+                  networking.hostName = name;
+                }
               ];
             }
           )
