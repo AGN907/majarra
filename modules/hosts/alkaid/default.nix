@@ -1,46 +1,69 @@
-{ inputs, nawa, ... }:
+{ config, inputs, ... }:
 {
-  den.hosts.x86_64-linux.alkaid = {
-    users.agn.classes = [ "homeManager" ];
-  };
-  den.aspects.alkaid = {
-    includes = with nawa; [
-      desktop
-      # services._.paperless-ngx
-      # services._.immich
-      # services._.adguard-home
-      services._.grimmory
-    ];
+  nixosHosts.alkaid = {
+    unstable = true;
 
-    nixos = {
-      imports = [
-        inputs.disko.nixosModules.disko
-      ];
-      hardware.facter.reportPath = ./facter.json;
-      boot.loader = {
-        systemd-boot.enable = true;
-        efi.canTouchEfiVariables = true;
-      };
-    };
-    provides.to-users = {
-      nixos = {
+    modules = with config.flake.modules.nixos; [
+      inputs.disko.nixosModules.disko
+      audio
+      avahi
+      fish
+      grimmory
+      nectarlink
+      noctalia
+      printer
+      scanner
+      umbriel
+      vicinae
+      yazi
+      {
+        imports = [ ./_disks.nix ];
+
+        hardware.facter.reportPath = ./facter.json;
+
+        boot.loader = {
+          limine = {
+            enable = true;
+            efiSupport = true;
+            secureBoot.enable = false;
+            maxGenerations = 10;
+          };
+          efi.canTouchEfiVariables = true;
+        };
+
+        time.timeZone = "Asia/Riyadh";
+        i18n.defaultLocale = "en_GB.UTF-8";
+
         environment.pathsToLink = [
           "/share/applications"
           "/share/xdg-desktop-portal"
         ];
-      };
-      homeManager = {
-        xdg = {
-          enable = true;
-          userDirs = {
-            enable = true;
-            createDirectories = true;
-            desktop = null;
-            templates = null;
-            publicShare = null;
-          };
-        };
-      };
-    };
+        system.stateVersion = "26.05";
+
+      }
+    ];
+
+    hmModules = with config.flake.modules.homeManager; [
+      atuin
+      core
+      fish
+      git
+      nectarlink
+      noctalia
+      starship
+      umbriel
+      vicinae
+      wayland
+      wezterm
+      yazi
+      zathura
+      zellij
+      zen-browser
+      zk
+      {
+        home.stateVersion = "26.05";
+      }
+    ];
   };
+
 }

@@ -1,0 +1,29 @@
+{
+  flake.modules.nixos.core =
+    {
+      pkgs,
+      ...
+    }:
+    {
+      environment.systemPackages = with pkgs; [
+        aria2
+        bat
+        btop
+        eza
+        fd
+        fzf
+        fx
+        dust
+        dysk
+        git
+        gomi
+        jq
+        ripgrep
+        unzip
+        wget
+        xh
+        zip
+        zoxide
+      ];
+    };
+}

@@ -1,22 +1,17 @@
 hostname := `hostname -s`
 
-fmt *args:
-  fmtt {{args}}
-build host=hostname *args:
-  {{hostname}} build {{args}}
 switch host=hostname *args:
-  {{hostname}} switch --ask {{args}}
+  nh os switch --ask .#{{hostname}} {{args}}
 test host=hostname *args:
-  {{hostname}} test --ask {{args}}
+  nh os test --ask .#{{hostname}} {{args}}
 boot host=hostname *args:
-  {{hostname}} boot {{args}}
+  nh os boot --ask .#{{hostname}} {{args}}
+bump:
+  nix flake update
+ci:
+  nix fmt 
+  nix flake check
 write:
   nix run .#write-flake
-update *args:
-  nix flake update {{args}}
-vm:
-  nix run .#vm
-add-secret:
-  sops modules/secrets/secrets.yaml
-check:
-  nix flake check
+secret:
+  sops secrets.yaml
