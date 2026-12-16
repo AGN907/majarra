@@ -11,9 +11,7 @@
   custom.autostart = [
     {
       name = "noctalia";
-      command =
-        lib.getExe' inputs.noctalia.packages."x86_64-linux".default
-          "noctalia";
+      command = lib.getExe' inputs.noctalia.packages."x86_64-linux".default "noctalia";
     }
   ];
 

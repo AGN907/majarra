@@ -40,7 +40,7 @@ in
     flake.nixosConfigurations =
       let
         mkHost =
-          hostname: options:
+          _hostname: options:
           options.nixpkgs.lib.nixosSystem {
             inherit (options) system modules specialArgs;
           };
