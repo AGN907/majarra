@@ -18,6 +18,10 @@
         enable = true;
         settings = {
           general = {
+            autostart = [
+              "noctalia"
+              "nectarlink-desktop"
+            ];
             mod_key = "Super";
             show_cheatsheet = false;
           };

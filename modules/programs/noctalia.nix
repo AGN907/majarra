@@ -1,19 +1,11 @@
 {
   inputs,
-  lib,
   ...
 }:
 {
   flake-file.inputs = {
     noctalia.url = "github:noctalia-dev/noctalia-shell";
   };
-
-  custom.autostart = [
-    {
-      name = "noctalia";
-      command = lib.getExe' inputs.noctalia.packages."x86_64-linux".default "noctalia";
-    }
-  ];
 
   flake.modules.nixos.noctalia = { ... }: {
     nix.settings = {

@@ -16,11 +16,4 @@
       inputs.nectarlink.packages."x86_64-linux".default
     ];
   };
-
-  custom.autostart = [
-    {
-      name = "nectarlink";
-      command = "${inputs.nectarlink.packages."x86_64-linux".default}/bin/nectarlink-desktop";
-    }
-  ];
 }
