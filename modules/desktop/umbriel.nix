@@ -172,8 +172,8 @@
               "Mod+O" = "overview-toggle";
               "Mod+C" = "column-center";
               "Mod+Shift+C" = "window-center";
-              "Mod+F" = "window-toggle-fullscreen";
-              "Mod+Ctrl+F" = "window-toggle-maximize";
+              "Mod+F" = "window-toggle-maximize";
+              "Mod+Ctrl+F" = "window-toggle-fullscreen";
               "Mod+Alt+F" = "window-toggle-windowed-fullscreen";
               "Mod+Minus" = "window-modify-primary-extent -0.02";
               "Mod+Equal" = "window-modify-primary-extent +0.02";
