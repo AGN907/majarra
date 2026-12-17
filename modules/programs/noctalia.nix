@@ -87,7 +87,6 @@
                 "media"
                 "spacer"
                 "tray"
-                "spacer"
                 "group:group1"
                 "spacer"
                 "prayer"
@@ -177,6 +176,11 @@
             };
             printer = {
               type = "andrewdems/printers:printer";
+            };
+            tray = {
+              capsule = true;
+              capsule_opacity = 0.80;
+              capsule_padding = 8;
             };
           };
           plugins = {
