@@ -416,6 +416,7 @@
                       { Resize = "Increase"; }
                       { SwitchToMode = "Normal"; }
                     ])
+                    (bind "Ctrl y" (launchPlugin "room"))
                   ];
                 };
               }
@@ -692,6 +693,7 @@
           };
         };
         plugins = with pkgs.zellijPlugins; [
+          room
           zjstatus
         ];
         layouts = {
