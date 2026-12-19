@@ -17,6 +17,7 @@
     { pkgs, ... }:
     {
       home.packages = with pkgs; [
+        file
         trash-cli
         ouch
         mediainfo
