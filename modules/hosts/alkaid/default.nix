@@ -45,12 +45,15 @@
 
     hmModules = with config.flake.modules.homeManager; [
       atuin
+      btop
       core
       fish
       git
       nectarlink
       noctalia
+      shell
       starship
+      tldr
       umbriel
       vicinae
       wayland

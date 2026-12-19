@@ -27,7 +27,6 @@
   flake.modules.homeManager.core = {
     imports = [
       config.flake.modules.homeManager.neovim
-      config.flake.modules.homeManager.dev
     ];
   };
 }

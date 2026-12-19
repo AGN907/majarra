@@ -15,7 +15,11 @@
         pkgs.libnotify
         fzf-fish
         git-abbr
+        pkgs.bat
       ];
+      home.sessionVariables = {
+        MANPAGER = "bat -plman";
+      };
       programs.fish = {
         enable = true;
         interactiveShellInit = "
@@ -24,13 +28,7 @@
             ";
         shellAbbrs = {
           vim = "nvim";
-          cd = "z";
-          cdi = "zi";
           cat = "bat";
-          ls = "eza";
-          la = "eza -a";
-          lla = "eza -la";
-          tree = "eza --tree";
           rm = "gomi";
           jc = "just --choose";
           tldrf = ''tldr --list | fzf --preview "tldr {1} --color" --preview-window=right,70% | xargs tldr'';
