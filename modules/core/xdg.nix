@@ -11,17 +11,17 @@
             enable = true;
             createDirectories = true;
             setSessionVariables = true;
-            extraConfig.SCREENSHOTS = "${config.home.homeDirectory}/pictures/Screeshots";
+            extraConfig.SCREENSHOTS = "${config.home.homeDirectory}/Pictures/Screeshots";
           }
           // (lib.mapAttrs (_: folderName: "${config.home.homeDirectory}/${folderName}") {
-            desktop = "desktop";
-            documents = "documents";
-            download = "downloads";
-            music = "music";
-            pictures = "pictures";
-            publicShare = "public";
-            templates = "templates";
-            videos = "videos";
+            desktop = "Desktop";
+            documents = "Documents";
+            download = "Downloads";
+            music = "Music";
+            pictures = "Pictures";
+            publicShare = "Public";
+            templates = "Templates";
+            videos = "Videos";
           });
           mimeApps.enable = pkgs.stdenv.hostPlatform.isLinux;
         };
