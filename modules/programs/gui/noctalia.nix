@@ -18,7 +18,7 @@
       };
 
       home-manager.sharedModules = [
-        {
+        ({ config, ... }: {
           imports = [
             inputs.noctalia.homeModules.default
           ];
@@ -64,7 +64,7 @@
                   ];
                   screenshot = {
                     save_to_file = true;
-                    # directory = config.home.sessionVariables.XDG_SCREENSHOTS_DIR;
+                    directory = config.home.sessionVariables.XDG_SCREENSHOTS_DIR;
                     filename_pattern = "screenshot_%Y%m%d_%H%M%S";
                   };
                 };
@@ -203,7 +203,7 @@
                 };
               };
             };
-        }
+        })
       ];
     };
 }
