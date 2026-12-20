@@ -9,41 +9,16 @@
 
     modules = with aspects; [
       inputs.disko.nixosModules.disko
-      atuin
-      audio
+      # Profiles
+      gui
+      terminal
+
+      # Standalone aspects
       avahi
-      btop
-      cli-base
-      fish
-      fonts
-      git
-      greeter
       grimmory
-      home-manager
-      keyboard
-      neovim
       nectarlink
-      network
-      nix
-      nix-index
-      noctalia
       printer
       scanner
-      secrets
-      shell
-      ssh
-      theme
-      tldr
-      umbriel
-      users
-      vicinae
-      wezterm
-      xdg
-      yazi
-      zathura
-      zellij
-      zen-browser
-      zk
       ./_disks.nix
       {
         hardware.facter.reportPath = ./facter.json;

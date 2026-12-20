@@ -1,4 +1,5 @@
 {
+  aspects,
   inputs,
   lib,
   config,
@@ -23,7 +24,7 @@ in
               finalPackage = self.nixosConfigurations.${name}.config.system.build.toplevel;
 
               modules = [
-                config.flake.modules.nixos.core
+                aspects.base
                 {
                   networking.hostName = name;
                 }
