@@ -14,29 +14,29 @@ in
     inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  flake.modules.nixos.core = {
+  flake.modules.nixos.secrets = { pkgs, ... }: {
     imports = [ inputs.sops-nix.nixosModules.sops ];
 
     sops = sops_config;
-  };
 
-  flake.modules.homeManager.core = { pkgs, ... }: {
-    imports = [ inputs.sops-nix.homeManagerModules.sops ];
+    home-manager.sharedModules = [
+      {
+        imports = [ inputs.sops-nix.homeManagerModules.sops ];
 
-    home.sessionVariables = {
-      SSH_AUTH_SOCK = "$XDG_RUNTIME_DIR/rbw/ssh-agent-socket";
-    };
+        sops = sops_config;
 
-    sops = sops_config;
+        home.packages = [
+          pkgs.sops
+          pkgs.age
+          pkgs.pinentry-qt
+        ];
+        home.sessionVariables = {
+          SOPS_AGE_KEY_FILE = sops_config.age.keyFile;
+          SSH_AUTH_SOCK = "$XDG_RUNTIME_DIR/rbw/ssh-agent-socket";
+        };
 
-    home.sessionVariables.SOPS_AGE_KEY_FILE = sops_config.age.keyFile;
-
-    home.packages = [
-      pkgs.sops
-      pkgs.age
-      pkgs.pinentry-qt
+        programs.rbw.enable = true;
+      }
     ];
-
-    programs.rbw.enable = true;
   };
 }

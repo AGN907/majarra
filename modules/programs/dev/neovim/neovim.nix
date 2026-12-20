@@ -23,14 +23,21 @@
     };
   };
 
-  flake.modules.homeManager.neovim =
+  flake.modules.nixos.neovim =
     {
       pkgs,
       ...
     }:
     {
-      home.packages = [
-        self.packages.${pkgs.stdenv.hostPlatform.system}.neovim
+
+      environment.sessionVariables.EDITOR = "nvim";
+
+      home-manager.sharedModules = [
+        {
+          home.packages = [
+            self.packages.${pkgs.stdenv.hostPlatform.system}.neovim
+          ];
+        }
       ];
     };
 

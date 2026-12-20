@@ -9,11 +9,13 @@
       5353
       53317
     ];
-  };
 
-  flake.modules.homeManager.nectarlink = {
-    home.packages = [
-      inputs.nectarlink.packages."x86_64-linux".default
+    home-manager.sharedModules = [
+      {
+        home.packages = [
+          inputs.nectarlink.packages."x86_64-linux".default
+        ];
+      }
     ];
   };
 }

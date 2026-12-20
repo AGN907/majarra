@@ -5,7 +5,7 @@
     stylix.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  flake.modules.nixos.core = { pkgs, ... }: {
+  flake.modules.nixos.theme = { pkgs, ... }: {
     imports = [ inputs.stylix.nixosModules.stylix ];
 
     stylix = {

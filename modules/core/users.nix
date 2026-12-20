@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.core =
+  flake.modules.nixos.users =
     { primaryUser, config, ... }:
     {
       sops.secrets.agn_password.neededForUsers = true;

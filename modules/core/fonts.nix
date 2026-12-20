@@ -1,11 +1,5 @@
 {
-  flake.modules.homeManager.core = { pkgs, ... }: {
-    home.packages = with pkgs; [
-      maple-mono.NF
-    ];
-  };
-
-  flake.modules.nixos.core = { pkgs, ... }: {
+  flake.modules.nixos.fonts = { pkgs, ... }: {
     fonts = {
       packages = with pkgs; [
         dejavu_fonts
@@ -17,5 +11,13 @@
       font = "ter-u32n";
       packages = [ pkgs.terminus_font ];
     };
+
+    home-manager.sharedModules = [
+      {
+        home.packages = with pkgs; [
+          maple-mono.NF
+        ];
+      }
+    ];
   };
 }

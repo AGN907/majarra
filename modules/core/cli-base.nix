@@ -1,17 +1,12 @@
 {
-  flake.modules.nixos.core =
+  flake.modules.nixos.cli-base =
     {
       pkgs,
       ...
     }:
     {
       environment.systemPackages = with pkgs; [
-        aria2
-        bat
-        btop
-        eza
         fd
-        fzf
         fx
         dust
         dysk
@@ -23,7 +18,6 @@
         wget
         xh
         zip
-        zoxide
       ];
     };
 }

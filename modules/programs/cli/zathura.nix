@@ -1,15 +1,20 @@
 {
-  flake.modules.homeManager.zathura = {
-    programs.zathura = {
-      enable = true;
-      options = {
-        window-title-home-tilde = true;
-        window-title-basename = true;
-      };
-    };
+  flake.modules.nixos.zathura = {
+    home-manager.sharedModules = [
+      {
 
-    xdg.mimeApps.defaultApplications = {
-      "application/pdf" = "org.pwmt.zathura.desktop";
-    };
+        programs.zathura = {
+          enable = true;
+          options = {
+            window-title-home-tilde = true;
+            window-title-basename = true;
+          };
+        };
+
+        xdg.mimeApps.defaultApplications = {
+          "application/pdf" = "org.pwmt.zathura.desktop";
+        };
+      }
+    ];
   };
 }

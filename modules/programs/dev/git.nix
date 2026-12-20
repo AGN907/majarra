@@ -1,49 +1,56 @@
 {
 
-  flake.modules.homeManager.git =
-    { config, ... }:
+  flake.modules.nixos.git =
+    { primaryUser, config, ... }:
     {
-      sops.secrets.git = { };
+      sops.secrets.git = {
+        owner = primaryUser;
+      };
 
-      programs = {
-        git = {
-          enable = true;
-          includes = [
-            { inherit (config.sops.secrets.git) path; }
-          ];
-          signing = {
-            format = "ssh";
-            signByDefault = true;
-          };
-          settings = {
-            init.defaultBranch = "main";
-            pull.rebase = true;
-          };
-        };
-        delta = {
-          enable = true;
-          enableGitIntegration = true;
-        };
-        difftastic = {
-          enable = true;
-        };
-        lazygit = {
-          enable = true;
-          settings = {
+      home-manager.sharedModules = [
+        {
+
+          programs = {
             git = {
-              overrideGpg = true;
-              diffRenderers = [
-                {
-                  command = "delta --dark --paging=never";
-                }
-                {
-                  command = "difft --color=always";
-                  type = "extDiff";
-                }
+              enable = true;
+              includes = [
+                { inherit (config.sops.secrets.git) path; }
               ];
+              signing = {
+                format = "ssh";
+                signByDefault = true;
+              };
+              settings = {
+                init.defaultBranch = "main";
+                pull.rebase = true;
+              };
+            };
+            delta = {
+              enable = true;
+              enableGitIntegration = true;
+            };
+            difftastic = {
+              enable = true;
+            };
+            lazygit = {
+              enable = true;
+              settings = {
+                git = {
+                  overrideGpg = true;
+                  diffRenderers = [
+                    {
+                      command = "delta --dark --paging=never";
+                    }
+                    {
+                      command = "difft --color=always";
+                      type = "extDiff";
+                    }
+                  ];
+                };
+              };
             };
           };
-        };
-      };
+        }
+      ];
     };
 }
