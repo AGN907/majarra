@@ -1,7 +1,11 @@
 {
   inputs,
+  config,
   ...
 }:
+let
+  inherit (config.flake.lib) mime;
+in
 {
   flake-file.inputs.zen-browser = {
     url = "github:0xc000022070/zen-browser-flake";
@@ -32,38 +36,7 @@
             profiles.default = import ./_profile-default.nix { inherit pkgs; };
           };
 
-          xdg.mimeApps =
-            let
-              associations = builtins.listToAttrs (
-                map
-                  (name: {
-                    inherit name;
-                    value = "zen-beta.desktop";
-                  })
-                  [
-                    "application/x-extension-shtml"
-                    "application/x-extension-xhtml"
-                    "application/x-extension-html"
-                    "application/x-extension-xht"
-                    "application/x-extension-htm"
-                    "x-scheme-handler/unknown"
-                    "x-scheme-handler/mailto"
-                    "x-scheme-handler/chrome"
-                    "x-scheme-handler/about"
-                    "x-scheme-handler/https"
-                    "x-scheme-handler/http"
-                    "application/xhtml+xml"
-                    "application/json"
-                    "text/plain"
-                    "text/html"
-                  ]
-              );
-            in
-            {
-              enable = true;
-              associations.added = associations;
-              defaultApplications = associations;
-            };
+          xdg.mimeApps = mime.defaultFor "zen-beta.desktop" mime.types.browser;
         }
       ];
     };

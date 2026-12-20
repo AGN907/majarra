@@ -1,4 +1,13 @@
-{ self, inputs, ... }:
+{
+  self,
+  inputs,
+  config,
+  ...
+}:
+let
+  inherit (config.flake.lib) mime;
+  editorTypes = mime.types.text ++ mime.types.code;
+in
 {
   flake-file.inputs = {
     plugins-lze = {
@@ -37,6 +46,8 @@
           home.packages = [
             self.packages.${pkgs.stdenv.hostPlatform.system}.neovim
           ];
+
+          xdg.mimeApps = mime.defaultFor "nvim.desktop" editorTypes;
         }
       ];
     };

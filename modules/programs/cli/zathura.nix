@@ -1,3 +1,7 @@
+{ config, ... }:
+let
+  inherit (config.flake.lib) mime;
+in
 {
   flake.modules.nixos.zathura = {
     home-manager.sharedModules = [
@@ -11,9 +15,7 @@
           };
         };
 
-        xdg.mimeApps.defaultApplications = {
-          "application/pdf" = "org.pwmt.zathura.desktop";
-        };
+        xdg.mimeApps = mime.defaultFor "org.pwmt.zathura.desktop" mime.types.pdf;
       }
     ];
   };
