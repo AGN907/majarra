@@ -6,7 +6,7 @@
     inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  flake.modules.nixos.home-manager = {
+  flake.modules.nixos.home-manager = { pkgs, lib, ... }: {
     imports = [
       inputs.home-manager.nixosModules.home-manager
     ];
@@ -14,6 +14,7 @@
     home-manager = {
       useGlobalPkgs = true;
       useUserPackages = true;
+      backupCommand = lib.getExe pkgs.gomi;
     };
   };
 }
