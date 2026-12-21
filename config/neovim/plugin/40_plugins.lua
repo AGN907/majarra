@@ -429,20 +429,6 @@ nixInfo.lze.load({
 		end,
 	},
 	{
-		"render-markdown.nvim",
-		ft = "markdown",
-		after = function()
-			require("render-markdown").setup({
-				render_modes = { "n", "c", "t" },
-				preset = "obsidian",
-				checkbox = { checked = { scope_highlight = "@markup.strikethrough" } },
-				sign = {
-					enabled = false,
-				},
-			})
-		end,
-	},
-	{
 		"SchemaStore.nvim",
 	},
 })

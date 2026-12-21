@@ -181,7 +181,6 @@
   config.specs.markdown = {
     lazy = false;
     data = with pkgs.vimPlugins; [
-      render-markdown-nvim
       zk-nvim
     ];
   };
