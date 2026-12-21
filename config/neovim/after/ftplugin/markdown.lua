@@ -8,6 +8,9 @@ vim.cmd("setlocal nonumber")
 -- Fold with tree-sitter
 vim.cmd("setlocal foldmethod=expr foldexpr=v:lua.vim.treesitter.foldexpr()")
 
+-- Hide raw Markdown syntax characters
+vim.cmd("setlocal conceallevel=2")
+
 -- Disable built-in `gO` mapping in favor of 'mini.basics'
 vim.keymap.del("n", "gO", { buffer = 0 })
 
