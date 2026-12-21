@@ -1,5 +1,12 @@
 {
   flake.modules.nixos.wezterm = { lib, ... }: {
+    xdg.terminal-exec = {
+      enable = true;
+      settings.default = [ "org.wezfurlong.wezterm.desktop" ];
+    };
+
+    environment.sessionVariables.TERMINAL = "wezterm";
+
     home-manager.sharedModules = [
       {
         programs.wezterm = {
