@@ -19,6 +19,7 @@
       nectarlink
       printer
       scanner
+      vlc
       ./_disks.nix
       {
         hardware.facter.reportPath = ./facter.json;
