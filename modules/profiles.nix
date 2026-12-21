@@ -19,6 +19,7 @@
 
     terminal.imports = [
       btop
+      elio
       fish
       git
       neovim
@@ -26,7 +27,6 @@
       shell
       tldr
       wezterm
-      yazi
       zathura
       zellij
       zk

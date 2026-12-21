@@ -753,7 +753,7 @@
                         _children = [
                           {
                             pane = {
-                              command = "yazi";
+                              command = "elio";
                             };
                           }
                         ];

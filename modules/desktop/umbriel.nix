@@ -124,7 +124,7 @@
               };
               keybinds =
                 let
-                  termExec = cmd: "spawn wezterm ${cmd}";
+                  termExec = cmd: "wezterm start ${cmd}";
                 in
                 {
                   # Session
@@ -144,7 +144,7 @@
                   # Apps
                   "Mod" = "spawn vicinae toggle";
                   "Mod+Return" = "spawn wezterm";
-                  "Mod+E" = "spawn ${termExec "yazi"}";
+                  "Mod+E" = "spawn ${termExec "elio"}";
                   "Mod+V" = "spawn vicinae vicinae://launch/clipboard/history";
                   "Mod+W" = "spawn zen-beta";
 
