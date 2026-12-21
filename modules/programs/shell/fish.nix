@@ -17,6 +17,7 @@
             pkgs.bat
           ];
           home.sessionVariables = {
+            PAGER = "bat";
             MANPAGER = "bat -plman";
           };
           programs.fish = {
