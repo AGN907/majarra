@@ -31,12 +31,12 @@
                   };
                 };
                 folders = {
-                  "${config.xdg.userDirs.documents}/second-brain" = {
-                    id = "n2uey-f9lgk";
+                  "~/Notes" = {
+                    id = "notes";
                     devices = [ "alioth" ];
                     ignorePatterns = [ ".zk" ];
                   };
-                  "${config.xdg.userDirs.music}" = {
+                  "~/Music" = {
                     id = "music";
                     devices = [ "alioth" ];
                   };
