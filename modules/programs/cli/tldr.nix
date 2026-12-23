@@ -1,12 +1,39 @@
+{ inputs, ... }:
 {
+  flake-file.inputs.tldr-pages-src = {
+    url = "github:tldr-pages/tldr";
+    flake = false;
+  };
+
   flake.modules.nixos.tldr = {
     home-manager.sharedModules = [
-      {
-        programs.tealdeer = {
-          enable = true;
-          settings.updates.auto_update = true;
-        };
-      }
+      (
+        { pkgs, ... }:
+        let
+          tealdeerCache = pkgs.runCommand "tealdeer-tldr-cache" { } ''
+            mkdir -p $out/tldr-pages
+            for d in ${inputs.tldr-pages-src}/pages ${inputs.tldr-pages-src}/pages.*; do
+              [ -d "$d" ] || continue
+              cp -r "$d" "$out/tldr-pages/$(basename "$d")"
+            done
+            if [ -d "$out/tldr-pages/pages" ] && [ ! -d "$out/tldr-pages/pages.en" ]; then
+              mv "$out/tldr-pages/pages" "$out/tldr-pages/pages.en"
+            fi
+          '';
+        in
+        {
+          programs.tealdeer = {
+            enable = true;
+            settings = {
+              directories.cache_dir = tealdeerCache;
+              updates = {
+                auto_update = false;
+                warn_cache_age = "never";
+              };
+            };
+          };
+        }
+      )
     ];
   };
 }

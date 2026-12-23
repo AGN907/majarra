@@ -645,6 +645,7 @@
         "plugins-zellij-vim": "plugins-zellij-vim",
         "sops-nix": "sops-nix",
         "stylix": "stylix",
+        "tldr-pages-src": "tldr-pages-src",
         "treefmt-nix": "treefmt-nix",
         "umbriel": "umbriel",
         "vicinae": "vicinae",
@@ -850,6 +851,22 @@
       "original": {
         "owner": "tinted-theming",
         "repo": "base16-zed",
+        "type": "github"
+      }
+    },
+    "tldr-pages-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798058883,
+        "narHash": "sha256-InA0OrgHRfzppDImlEy5LOY0/Wss2uaryMpbCMvvNwg=",
+        "owner": "tldr-pages",
+        "repo": "tldr",
+        "rev": "735e18ae54382cf43a53945a068d09e759570570",
+        "type": "github"
+      },
+      "original": {
+        "owner": "tldr-pages",
+        "repo": "tldr",
         "type": "github"
       }
     },
