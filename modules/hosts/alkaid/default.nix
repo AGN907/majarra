@@ -28,11 +28,9 @@
         hardware.facter.reportPath = ./facter.json;
 
         boot.loader = {
-          limine = {
+          systemd-boot = {
             enable = true;
-            efiSupport = true;
-            secureBoot.enable = false;
-            maxGenerations = 10;
+            configurationLimit = 10;
           };
           efi.canTouchEfiVariables = true;
         };
