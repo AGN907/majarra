@@ -1,10 +1,10 @@
 # Credits to https://github.com/anotherhadi/nixy/blob/main/modules/lib/mime.nix
 # MIME types by category, and a helper so each application declares what it opens:
 #   home-manager: xdg.mimeApps = config.flake.lib.mime.defaultFor "zen-beta.desktop" mime.types.browser;
-{lib, ...}: {
+{ lib, ... }: {
   flake.lib.mime = {
     types = {
-      text = ["text/plain"];
+      text = [ "text/plain" ];
       code = [
         "text/x-csrc"
         "text/x-chdr"
@@ -69,7 +69,7 @@
         "video/x-msvideo"
         "video/quicktime"
       ];
-      directory = ["inode/directory"];
+      directory = [ "inode/directory" ];
       office = [
         "application/vnd.oasis.opendocument.text"
         "application/vnd.oasis.opendocument.spreadsheet"
@@ -82,7 +82,7 @@
         "application/vnd.ms-powerpoint"
         "application/rtf"
       ];
-      pdf = ["application/pdf"];
+      pdf = [ "application/pdf" ];
       archive = [
         "application/zip"
         "application/x-rar-compressed"
@@ -106,11 +106,14 @@
       ];
     };
 
-    defaultFor = desktopFile: types: let
-      associations = lib.genAttrs types (_: [desktopFile]);
-    in {
-      associations.added = associations;
-      defaultApplications = associations;
-    };
+    defaultFor =
+      desktopFile: types:
+      let
+        associations = lib.genAttrs types (_: [ desktopFile ]);
+      in
+      {
+        associations.added = associations;
+        defaultApplications = associations;
+      };
   };
 }

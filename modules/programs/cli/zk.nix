@@ -1,7 +1,7 @@
 {
   flake.modules.nixos.zk = {
     home-manager.sharedModules = [
-      ({config, ...}: {
+      ({ config, ... }: {
         programs.zk = {
           enable = true;
           exportNotebookDir = true;
