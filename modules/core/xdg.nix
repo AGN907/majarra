@@ -20,7 +20,6 @@
               extraConfig = {
                 SCREENSHOTS = "${home}/Pictures/Screeshots";
                 NOTES = "${home}/Notes";
-                CODE = "${home}/Code";
               };
             }
             // (lib.mapAttrs (_: folderName: "${home}/${folderName}") {

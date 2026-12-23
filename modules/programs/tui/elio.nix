@@ -66,7 +66,7 @@ in
               "downloads",
               "pictures",
               { title = "Notes", path = "~/Notes" },
-              { title = "Code", path = "~/Code" },
+              { title = "Projects", path = "~/Projects" },
               "trash",
             ]
 
@@ -78,7 +78,7 @@ in
               "trash",
               { title = "tmp", path = "/tmp", key = "T" },
               { title = "notes", path = "~/Notes", key = "n" },
-              { title = "code", path = "~/Code", key = "p" },
+              { title = "projects", path = "~/Projects", key = "p" },
               { title = "repo root", command = "git rev-parse --show-toplevel", key = "r" },
             ]
 
