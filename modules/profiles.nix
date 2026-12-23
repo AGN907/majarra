@@ -7,6 +7,7 @@
       cli-base
       fonts
       home-manager
+      locale
       keyboard
       secrets
       ssh

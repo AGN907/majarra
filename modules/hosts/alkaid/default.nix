@@ -34,22 +34,11 @@
           efi.canTouchEfiVariables = true;
         };
 
-        time.timeZone = "Asia/Riyadh";
-        i18n.defaultLocale = "en_GB.UTF-8";
-
-        environment.pathsToLink = [
-          "/share/applications"
-          "/share/xdg-desktop-portal"
-        ];
         system.stateVersion = "26.05";
       }
     ];
 
-    hmModules = [
-      {
-        home.stateVersion = "26.05";
-      }
-    ];
+    hmModules = [ { home.stateVersion = "26.05"; } ];
   };
 
 }
