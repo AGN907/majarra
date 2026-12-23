@@ -1,0 +1,26 @@
+{
+  "NixOS flake-parts module": {
+    "prefix": "nfm",
+    "body": [
+      "{",
+      "\tflake.modules.nixos.${1:module} = {",
+      "\t\t${2}",
+      "\t};",
+      "}"
+    ],
+    "description": "Add a NixOS flake-parts module"
+  },
+  "Home manager flake-parts module": {
+    "prefix": "hfm",
+    "body": [
+      "{",
+      "\tflake.modules.nixos.${1:module} = {",
+      "\t\thome-manager.sharedModules = [({ ... }: {",
+      "\t\t\t${2}",
+      "\t\t})];",
+      "\t};",
+      "}"
+    ],
+    "description": "Add a Home manager flake-parts module"
+  }
+}
