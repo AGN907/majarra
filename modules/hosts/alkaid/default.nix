@@ -17,9 +17,12 @@
       avahi
       grimmory
       nectarlink
+      paperless-ngx
       printer
       scanner
+      syncthing
       vlc
+
       ./_disks.nix
       {
         hardware.facter.reportPath = ./facter.json;
