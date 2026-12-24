@@ -20,6 +20,11 @@
             hashedPasswordFile = config.sops.secrets.agn_password.path;
           };
         };
+        groups = {
+          media = {
+            members = [ primaryUser ];
+          };
+        };
       };
     };
 }
