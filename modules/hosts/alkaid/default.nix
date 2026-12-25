@@ -16,6 +16,7 @@
       # Standalone aspects
       avahi
       grimmory
+      immich
       nectarlink
       paperless-ngx
       printer
