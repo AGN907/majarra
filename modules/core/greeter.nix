@@ -10,13 +10,13 @@
     let
       colors = config.lib.stylix.colors.withHashtag;
       theme = lib.concatStringsSep ";" [
-        "border=#${colors.base0D}"
-        "text=#${colors.base05}"
-        "prompt=#${colors.base0D}"
-        "action=#${colors.base0C}"
-        "button=#${colors.base0D}"
-        "container=#${colors.base00}"
-        "input=#${colors.base02}"
+        "border=${colors.base0D}"
+        "text=${colors.base05}"
+        "prompt=${colors.base0D}"
+        "action=${colors.base0C}"
+        "button=${colors.base0D}"
+        "container=${colors.base00}"
+        "input=${colors.base02}"
       ];
 
       tuigreet-launch = pkgs.writeShellScript "tuigreet-launch" ''
@@ -34,6 +34,7 @@
     {
       services.greetd = {
         enable = true;
+        useTextGreeter = true;
         settings = {
           default_session = {
             command = "${tuigreet-launch}";
