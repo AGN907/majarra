@@ -28,7 +28,6 @@ nixInfo.lze.load({
 	},
 	{
 		"mini.ai",
-		on_plugin = { "which-key.nvim", "mini.extra" },
 		after = function()
 			local ai = require("mini.ai")
 			ai.setup({
@@ -63,60 +62,6 @@ nixInfo.lze.load({
 
 				search_method = "cover",
 			})
-			local objects = {
-				{ '"', desc = '" string' },
-				{ "'", desc = "' string" },
-				{ "(", desc = "() block" },
-				{ ")", desc = "() block with ws" },
-				{ "<", desc = "<> block" },
-				{ ">", desc = "<> block with ws" },
-				{ "?", desc = "user prompt" },
-				{ "U", desc = "use/call without dot" },
-				{ "[", desc = "[] block" },
-				{ "]", desc = "[] block with ws" },
-				{ "_", desc = "underscore" },
-				{ "`", desc = "` string" },
-				{ "a", desc = "argument" },
-				{ "b", desc = ")]} block" },
-				{ "c", desc = "class" },
-				{ "f", desc = "function" },
-				{ "g", desc = "entire file" },
-				{ "i", desc = "indent" },
-				{ "o", desc = "block, conditional, loop" },
-				{ "q", desc = "quote `\"'" },
-				{ "t", desc = "tag" },
-				{ "u", desc = "use/call" },
-				{ "{", desc = "{} block" },
-				{ "}", desc = "{} with ws" },
-			}
-			---@type wk.Spec[]
-			local ret = { mode = { "o", "x" } }
-			---@type table<string, string>
-			local mappings = vim.tbl_extend("force", {}, {
-				around = "a",
-				inside = "i",
-				around_next = "an",
-				inside_next = "in",
-				around_last = "al",
-				inside_last = "il",
-			}, {})
-			mappings.goto_left = nil
-			mappings.goto_right = nil
-
-			for name, prefix in pairs(mappings) do
-				name = name:gsub("^around_", ""):gsub("^inside_", "")
-				ret[#ret + 1] = { prefix, group = name }
-				for _, obj in ipairs(objects) do
-					local desc = obj.desc
-					if prefix:sub(1, 1) == "i" then
-						desc = desc:gsub(" with ws", "")
-					end
-					ret[#ret + 1] = { prefix .. obj[1], desc = obj.desc }
-				end
-			end
-			vim.schedule(function()
-				require("which-key").add(ret, { notify = false })
-			end)
 		end,
 	},
 	{
