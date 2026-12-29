@@ -40,5 +40,10 @@
       systemd.tmpfiles.rules = [
         "d ${config.services.immich.mediaLocation} 2750 ${config.services.immich.user} ${config.services.immich.group} - -"
       ];
+
+      environment.persistence."/persist".directories = [
+        "/srv/immich"
+        "/var/lib/postgresql/"
+      ];
     };
 }

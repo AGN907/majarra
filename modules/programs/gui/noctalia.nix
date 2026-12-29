@@ -203,6 +203,11 @@
                 };
               };
             };
+
+          persist.files = [
+            ".local/state/noctalia/.setup-complete"
+            ".local/state/noctalia/settings.toml"
+          ];
         })
       ];
     };

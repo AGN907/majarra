@@ -74,5 +74,10 @@ in
         # State/data directory (DB, index, etc.)
         "d ${dataDir} 0750 ${config.services.paperless.user} ${config.services.paperless.user} -"
       ];
+
+      environment.persistence."/persist".directories = [
+        dataDir
+        sharedRoot
+      ];
     };
 }

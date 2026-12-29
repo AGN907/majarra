@@ -38,6 +38,12 @@ in
       "d ${dataDir}/bookdrop 0755 1000 1000 -"
     ];
 
+    environment.persistence."/persist".directories = [
+      "/srv/books"
+      "/var/lib/docker"
+      dataDir
+    ];
+
     systemd.services."docker-network-grimmory" = {
       path = [ pkgs.docker ];
       script = ''

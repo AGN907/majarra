@@ -1,13 +1,4 @@
 { inputs, ... }:
-let
-  sops_config = {
-    defaultSopsFile = ../../secrets.yaml;
-    defaultSopsFormat = "yaml";
-    age.keyFile = "/home/agn/.config/sops/age/keys.txt";
-
-    secrets.rclone = { };
-  };
-in
 {
   flake-file.inputs.sops-nix = {
     url = "github:Mic92/sops-nix";
@@ -17,26 +8,41 @@ in
   flake.modules.nixos.secrets = { pkgs, ... }: {
     imports = [ inputs.sops-nix.nixosModules.sops ];
 
-    sops = sops_config;
+    sops = {
+      defaultSopsFile = ../../secrets.yaml;
+      age.sshKeyFile = "/persist/etc/ssh/ssh_host_ed25519_key";
 
-    home-manager.sharedModules = [
-      {
-        imports = [ inputs.sops-nix.homeManagerModules.sops ];
+      secrets.rclone = { };
+    };
 
-        sops = sops_config;
+    home-manager.sharedModules =
+      let
+        ageKeyFile = "/persist/home/agn/.config/sops/age/keys.txt";
+      in
+      [
+        {
+          imports = [ inputs.sops-nix.homeManagerModules.sops ];
 
-        home.packages = [
-          pkgs.sops
-          pkgs.age
-          pkgs.pinentry-qt
-        ];
-        home.sessionVariables = {
-          SOPS_AGE_KEY_FILE = sops_config.age.keyFile;
-          SSH_AUTH_SOCK = "$XDG_RUNTIME_DIR/rbw/ssh-agent-socket";
-        };
+          sops = {
+            defaultSopsFile = ../../secrets.yaml;
+            age.keyFile = ageKeyFile;
+          };
 
-        programs.rbw.enable = true;
-      }
-    ];
+          home.packages = [
+            pkgs.sops
+            pkgs.age
+            pkgs.pinentry-qt
+          ];
+          home.sessionVariables = {
+            SOPS_AGE_KEY_FILE = ageKeyFile;
+            SSH_AUTH_SOCK = "$XDG_RUNTIME_DIR/rbw/ssh-agent-socket";
+          };
+
+          programs.rbw.enable = true;
+          persist.files = [
+            ".config/rbw/config.json"
+          ];
+        }
+      ];
   };
 }

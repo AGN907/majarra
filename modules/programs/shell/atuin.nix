@@ -6,7 +6,6 @@
 
     home-manager.sharedModules = [
       {
-
         programs.atuin = {
           enable = true;
           flags = [ "--disable-up-arrow" ];
@@ -49,6 +48,10 @@
             dotfiles.enabled = false;
           };
         };
+
+        persist.directories = [
+          ".atuin"
+        ];
       }
     ];
   };

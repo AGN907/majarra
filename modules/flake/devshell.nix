@@ -1,4 +1,5 @@
 {
+  self,
   inputs,
   lib,
   ...
@@ -32,6 +33,8 @@
         buildInputs = [
           pkgs.just
           pkgs.nh
+          self.packages.${pkgs.stdenv.hostPlatform.system}.vm
+          self.packages.${pkgs.stdenv.hostPlatform.system}.vmb
         ];
       };
   };

@@ -12,5 +12,9 @@
       users.users.${primaryUser}.extraGroups = [
         "lp"
       ];
+
+      environment.persistence."/persist".directories = [
+        "/var/cache/cups"
+      ];
     };
 }

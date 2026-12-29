@@ -10,6 +10,10 @@
           cd = "z";
           cdi = "zi";
         };
+
+        persist.files = [
+          ".local/share/zoxide/db.txt"
+        ];
       }
     ];
   };

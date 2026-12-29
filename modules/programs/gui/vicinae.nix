@@ -65,6 +65,10 @@
                 timer
               ];
             };
+
+            persist.directories = [
+              ".local/share/vicinae"
+            ];
           }
         ];
     };

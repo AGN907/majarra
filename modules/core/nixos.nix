@@ -28,6 +28,10 @@ in
                 {
                   networking.hostName = name;
                 }
+                inputs.impermanence.nixosModules.impermanence
+                {
+                  environment.persistence."/persist".enable = lib.mkDefault false;
+                }
               ];
             }
           )
