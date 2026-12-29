@@ -1,6 +1,6 @@
 key:
   - &agn age183zrj83jz03anx6xn7ewkefh8l2m3jqm45w63pdahcp6u3ja0d5qh5dxal
-  - &alkaid ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH9AyHlCY6Ouzh+hkj4lxbKbOSEEbAwtC3Vxj7ESLbZz root@alkaid
+  - &alkaid ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINiZrzHBEegDGCFWeOjQANINM6aRCro2R4T8UWqTd1uh root@alkaid
 
 creation_rules:
   - path_regex: secrets.yaml
@@ -8,4 +8,5 @@ creation_rules:
       - age:
         - *agn
         - *alkaid
+
 
