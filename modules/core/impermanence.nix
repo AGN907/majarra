@@ -17,6 +17,7 @@
           "/var/lib/systemd/coredump"
           "/var/lib/systemd/timers"
 
+          "/var/db/sudo/lectured"
         ];
 
         files = [
