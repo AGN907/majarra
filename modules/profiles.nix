@@ -36,6 +36,7 @@
     gui.imports = [
       greeter
       imv
+      nectarlink
       noctalia
       umbriel
       vicinae

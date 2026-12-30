@@ -17,7 +17,6 @@
       avahi
       # immich
       impermanence
-      # nectarlink
       # paperless-ngx
       printer
       scanner
