@@ -39,8 +39,9 @@
           };
 
           programs.rbw.enable = true;
-          persist.files = [
-            ".config/rbw/config.json"
+          persist.directories = [
+            ".config/rbw"
+            ".local/share/rbw"
           ];
         }
       ];

@@ -39,7 +39,7 @@ in
           xdg.mimeApps = mime.defaultFor "zen-beta.desktop" mime.types.browser;
 
           persist.directories = [
-            ".config/zen"
+            ".config/zen/default"
           ];
         }
       ];
