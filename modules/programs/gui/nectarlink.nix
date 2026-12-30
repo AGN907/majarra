@@ -17,7 +17,7 @@
         ];
 
         persist.directories = [
-          "/home/agn/.local/share/Nectarlink/"
+          ".local/share/Nectarlink"
         ];
       }
     ];
