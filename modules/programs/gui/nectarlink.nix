@@ -15,6 +15,10 @@
         home.packages = [
           inputs.nectarlink.packages."x86_64-linux".default
         ];
+
+        persist.directories = [
+          "/home/agn/.local/share/Nectarlink/"
+        ];
       }
     ];
   };
