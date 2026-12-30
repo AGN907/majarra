@@ -15,13 +15,13 @@
 
       # Standalone aspects
       avahi
-      # grimmory
       # immich
       impermanence
       # nectarlink
       # paperless-ngx
       printer
       scanner
+      stump
       syncthing
       vlc
 
