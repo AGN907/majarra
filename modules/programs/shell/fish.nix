@@ -10,8 +10,6 @@
         {
           home.packages = with pkgs.fishPlugins; [
             colored-man-pages
-            done
-            pkgs.libnotify
             fzf-fish
             git-abbr
             pkgs.bat
