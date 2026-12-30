@@ -97,6 +97,7 @@
                         id = "group1";
                         fill = "surface_container";
                         members = [
+                          "phone"
                           "wallpaper"
                           "notifications"
                           "printer"
@@ -183,12 +184,16 @@
                     capsule_opacity = 0.80;
                     capsule_padding = 8;
                   };
+                  phone = {
+                    type = "vladikchi/nectarlink:phone";
+                  };
                 };
                 plugins = {
                   enabled = [
                     "ycf/mawaqit"
                     "noctalia/wallhaven"
                     "andrewdems/printers"
+                    "vladikchi/nectarlink"
                   ];
                 };
                 plugin_settings = {
@@ -199,6 +204,10 @@
                   };
                   "andrewdems/printers" = {
                     show_when_idle = true;
+                  };
+                  "vladikchi/nectarlink" = {
+                    show_charging = false;
+                    show_percentge = false;
                   };
                 };
               };
