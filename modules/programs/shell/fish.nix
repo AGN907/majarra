@@ -10,8 +10,11 @@
         {
           home.packages = with pkgs.fishPlugins; [
             colored-man-pages
+            plugin-sudope
             fzf-fish
             git-abbr
+            fifc
+
             pkgs.bat
           ];
           home.sessionVariables = {
@@ -23,6 +26,9 @@
             interactiveShellInit = "
             set fish_greeting
             fish_vi_key_bindings
+
+            set -Ux fifc_editor vim
+            set -U fifc_keybinding \cx
             ";
             shellAbbrs = {
               vim = "nvim";
