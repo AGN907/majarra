@@ -95,7 +95,7 @@
                     capsule_group = [
                       {
                         id = "group1";
-                        fill = "surface_variant";
+                        fill = "surface_container";
                         members = [
                           "wallpaper"
                           "notifications"
