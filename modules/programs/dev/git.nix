@@ -50,6 +50,10 @@
               };
             };
           };
+
+          persist.files = [
+            ".local/state/lazygit/state.yml"
+          ];
         }
       ];
     };
